@@ -31,8 +31,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-          cache-dependency-glob: requirements*.txt
-      - name: Install test dependencies
-        run: uv pip install --system --requirement requirements-dev.txt
+          cache-dependency-glob: uv.lock
+      - name: Install dependencies
+        run: uv sync --frozen
       - name: Run tests
-        run: pytest -q
+        run: uv run pytest -q

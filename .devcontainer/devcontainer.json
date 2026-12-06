@@ -6,7 +6,10 @@
   "name": "Premium Bond Checker integration development",
   "forwardPorts": [8123],
   "runArgs": ["--cap-add=NET_ADMIN"],
-  "postCreateCommand": ["./.devcontainer/setup.sh"],
+  "postCreateCommand": [
+    "./.devcontainer/setup.sh",
+    "echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc"
+  ],
   "customizations": {
     "vscode": {
       "extensions": [
@@ -25,7 +28,7 @@
             "path": "/bin/bash"
           }
         },
-        "python.pythonPath": "/usr/bin/python3",
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
         "python.analysis.autoSearchPaths": false,
         "python.linting.pylintEnabled": true,
         "python.linting.enabled": true,
