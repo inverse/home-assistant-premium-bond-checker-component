@@ -5,6 +5,8 @@ RUN \
     apt install -y iptables iproute2 libturbojpeg0-dev ffmpeg libpcap0.8t64 curl && \
     update-alternatives --set iptables /usr/sbin/iptables-legacy
 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+
 
 RUN \
     case "$(uname -m)" in \

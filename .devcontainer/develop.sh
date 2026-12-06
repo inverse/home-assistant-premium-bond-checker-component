@@ -5,4 +5,4 @@ set -e
 cd "$(dirname "$0")/.."
 
 # Start Home Assistant
-hass -c . --debug
+uv run hass -c . --debug
